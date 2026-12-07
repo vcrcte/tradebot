@@ -104,7 +104,8 @@ def main():
         tendance = "" if math.isnan(last.sma200) else ("au-dessus" if last.close >= last.sma200 else "sous")
         prev = st.get("alerte")
         attente = (today - pd.Timestamp(st["debut"]).date()).days
-        etat = "**ACHAT**" if last.signal else f"attend une baisse (jour {attente}/{r['delai_max_jours']})"
+        etat = "**ACHAT**" if last.signal else (f"attend une baisse (jour {attente}/{r['delai_max_jours']})"
+                                               if r.get("delai_max_jours") else f"attend une baisse (depuis {attente} j)")
         if prev or st.get("feu_vert"):
             etat += f", déjà signalée le {(prev or {}).get('date') or st.get('feu_vert')}"
         rows.append(f"| {nom} | {t} | {last.close:.2f} | {fmt_pct(last.dd)} | {etat} |")
@@ -125,7 +126,7 @@ def main():
                 msg += f" (Déjà signalée le {prev['date']} à {fmt_pct(prev['dd'])} : elle a encore baissé depuis.)"
             alerts.append(msg)
             st["alerte"] = {"date": str(day.date()), "dd": round(float(last.dd), 4)}
-        elif not prev and not st.get("feu_vert") and attente >= r["delai_max_jours"]:
+        elif r.get("delai_max_jours") and not prev and not st.get("feu_vert") and attente >= r["delai_max_jours"]:
             alerts.append(f"🟢 **{nom}** ({t}) : pas de baisse notable depuis {attente} jours (cours "
                           f"{last.close:.2f}, à {fmt_pct(last.dd)} de son plus haut des {mois} derniers mois). "
                           "Sur plusieurs années, attendre davantage n'apporte pas grand-chose : tu peux acheter.")
@@ -138,8 +139,9 @@ def main():
         f.write(f"# Actions surveillées\n\nDernière vérification : {datetime.now(timezone.utc):%d/%m/%Y %H:%M} UTC\n\n"
                 f"| Action | Ticker | Cours | vs plus haut {mois} mois | État |\n|---|---|---|---|---|\n"
                 + "\n".join(rows) + f"\n\nAchat unique, long terme : une alerte part dès qu'une action est au moins "
-                f"{r['baisse_min']:.0%} sous son plus haut des {mois} derniers mois. Sans baisse au bout de "
-                f"{r['delai_max_jours']} jours, une alerte « tu peux acheter » part quand même.\n")
+                f"{r['baisse_min']:.0%} sous son plus haut des {mois} derniers mois."
+                + (f" Sans baisse au bout de {r['delai_max_jours']} jours, une alerte « tu peux acheter » part quand même."
+                   if r.get("delai_max_jours") else " Aucune alerte sans baisse : achat uniquement sur repli.") + "\n")
     json.dump(state, open(STATE, "w"), indent=1, ensure_ascii=False)
     if alerts:
         open(ALERTS, "w", encoding="utf-8").write("\n".join(alerts) + "\n")

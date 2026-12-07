@@ -4,19 +4,22 @@
 actions:
   - {nom: Friedrich Vorwerk,   ticker: VH2.DE,   achete: false}
   - {nom: Theon International, ticker: THEON.AS, achete: false}
-  - {nom: Parrot,              ticker: PARRO.PA, achete: false}
+  - {nom: Parrot,              ticker: PARRO.PA, achete: true}
   - {nom: Kodiak Gas Services, ticker: KGS,      achete: false}
   - {nom: Centrus Energy,      ticker: LEU,      achete: false}
   - {nom: Filtronic,           ticker: FTC.L,    achete: false}
   - {nom: AIRO Group,          ticker: AIRO,     achete: false}
   - {nom: NuScale Power,       ticker: SMR,      achete: false}
   - {nom: Nano Nuclear,        ticker: NNE,      achete: false}
-  - {nom: Hermès,              ticker: RMS.PA,   achete: false}
+  - {nom: Hermès,              ticker: RMS.PA,   achete: true}
+  - {nom: Lumibird,            ticker: LBIRD.PA, achete: false}
+  - {nom: Hensoldt,            ticker: HAG.DE,   achete: false}
+  - {nom: Novo Nordisk,        ticker: NOVO-B.CO, achete: false}
 
 # Réglage simple pour un achat unique à long terme : un bon point d'entrée suffit, pas besoin du meilleur.
 regles:
   jours_reference: 63     # plus haut de référence : les 3 derniers mois (63 séances)
   baisse_min: 0.10        # alerte dès que l'action est au moins 10 % sous ce plus haut
-  delai_max_jours: 28     # sans baisse au bout de 4 semaines, alerte « tu peux acheter » quand même
+  delai_max_jours: 0      # 0 = jamais d'alerte « tu peux acheter » sans baisse : achat uniquement sur repli
   pause_jours: 20         # pas de nouvelle alerte sur la même action pendant 20 jours...
   aggravation: 0.10       # ...sauf si elle a encore perdu 10 points de plus depuis la dernière alerte
