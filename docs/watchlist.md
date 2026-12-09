@@ -1,6 +1,6 @@
 # Actions surveillées
 
-Dernière vérification : 09/12/2026 00:50 UTC
+Dernière vérification : 09/12/2026 06:09 UTC
 
 | Action | Ticker | Cours | vs plus haut 3 mois | État |
 |---|---|---|---|---|
