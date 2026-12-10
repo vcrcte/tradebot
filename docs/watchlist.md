@@ -1,21 +1,23 @@
 # Actions surveillées
 
-Dernière vérification : 09/12/2026 06:09 UTC
+Dernière vérification : 10/12/2026 05:06 UTC
 
 | Action | Ticker | Cours | vs plus haut 3 mois | État |
 |---|---|---|---|---|
-| Friedrich Vorwerk | VH2.DE | 85.65 | -0 % | attend une baisse (depuis 14 j) |
-| Theon International | THEON.AS | 44.04 | -0 % | attend une baisse (depuis 14 j), déjà signalée le 2026-11-25 |
+| Friedrich Vorwerk | VH2.DE | 82.25 | -4 % | attend une baisse (depuis 15 j) |
+| Theon International | THEON.AS | 44.30 | +0 % | attend une baisse (depuis 15 j), déjà signalée le 2026-11-25 |
 | Parrot | PARRO.PA | achetée | | |
-| Kodiak Gas Services | KGS | 45.24 | -28 % | **ACHAT**, déjà signalée le 2026-11-24 |
-| Centrus Energy | LEU | 76.99 | -54 % | **ACHAT**, déjà signalée le 2026-11-24 |
-| Filtronic | FTC.L | 241.00 | -27 % | **ACHAT**, déjà signalée le 2026-11-25 |
-| AIRO Group | AIRO | 3.21 | -57 % | **ACHAT**, déjà signalée le 2026-11-24 |
-| NuScale Power | SMR | 3.22 | -68 % | **ACHAT**, déjà signalée le 2026-11-24 |
-| Nano Nuclear | NNE | 7.67 | -56 % | **ACHAT**, déjà signalée le 2026-11-24 |
+| Kodiak Gas Services | KGS | 46.75 | -26 % | **ACHAT**, déjà signalée le 2026-11-24 |
+| Centrus Energy | LEU | 80.04 | -49 % | **ACHAT**, déjà signalée le 2026-11-24 |
+| Filtronic | FTC.L | 233.00 | -29 % | **ACHAT**, déjà signalée le 2026-11-25 |
+| AIRO Group | AIRO | 3.42 | -54 % | **ACHAT**, déjà signalée le 2026-11-24 |
+| NuScale Power | SMR | 3.07 | -66 % | **ACHAT**, déjà signalée le 2026-11-24 |
+| Nano Nuclear | NNE | 7.68 | -56 % | **ACHAT**, déjà signalée le 2026-11-24 |
 | Hermès | RMS.PA | achetée | | |
-| Lumibird | LBIRD.PA | 28.70 | -2 % | attend une baisse (depuis 1 j) |
-| Hensoldt | HAG.DE | 90.54 | -2 % | attend une baisse (depuis 1 j) |
-| Novo Nordisk | NOVO-B.CO | 282.75 | -2 % | attend une baisse (depuis 1 j) |
+| Lumibird | LBIRD.PA | 28.65 | -2 % | attend une baisse (depuis 2 j) |
+| Hensoldt | HAG.DE | 90.94 | -1 % | attend une baisse (depuis 2 j) |
+| Novo Nordisk | NOVO-B.CO | 281.80 | -2 % | attend une baisse (depuis 2 j) |
+| Alphabet | GOOGL | 282.54 | -20 % | **ACHAT** |
+| Berkshire Hathaway | BRK-B | 571.49 | -4 % | attend une baisse (depuis 0 j) |
 
 Achat unique, long terme : une alerte part dès qu'une action est au moins 10% sous son plus haut des 3 derniers mois. Aucune alerte sans baisse : achat uniquement sur repli.
